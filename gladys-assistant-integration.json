@@ -1,0 +1,1190 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Stellarium",
+  "description": {
+    "en": "Drive the Stellarium planetarium from Gladys: sky display, time, scripts, messages, planets.",
+    "fr": "Pilotez le planétarium Stellarium depuis Gladys : ciel, temps, scripts, messages, planètes.",
+    "de": "Steuere das Planetarium Stellarium aus Gladys: Himmel, Zeit, Skripte, Nachrichten, Planeten.",
+    "es": "Controla el planetario Stellarium desde Gladys: cielo, tiempo, guiones, mensajes, planetas."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-stellarium:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["leisure", "multimedia", "environment"],
+  "keywords": [
+    "Stellarium",
+    "planetarium",
+    "astronomy",
+    "planets",
+    "night sky",
+    "planétarium",
+    "astronomie",
+    "Sternenhimmel",
+    "planetario",
+    "Remote Control"
+  ],
+  "transports": ["local"],
+  "location": true,
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-stellarium/main/cover.jpg",
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Stellarium",
+        "fr": "Stellarium",
+        "de": "Stellarium",
+        "es": "Stellarium"
+      },
+      "description": {
+        "en": "Gladys drives Stellarium, the free planetarium, through its Remote Control plug-in, on your network.\n1. In Stellarium, open Configuration (F2) → Plugins → Remote Control, tick “Load at startup” and restart Stellarium.\n2. In the settings of Remote Control, tick “Server enabled” and “Enable automatically on startup”; note the port (8090), set a password if you wish.\n3. Enter below the address of the computer running Stellarium, then press “Test the connection” and add the device from the Discover tab.",
+        "fr": "Gladys pilote Stellarium, le planétarium libre, grâce à son plug-in Remote Control, sur votre réseau.\n1. Dans Stellarium, ouvrez Configuration (F2) → Plugins → Remote Control, cochez « Charger au démarrage » et redémarrez Stellarium.\n2. Dans les réglages de Remote Control, cochez « Serveur activé » et « Activer automatiquement au démarrage » ; notez le port (8090), mettez un mot de passe si vous le souhaitez.\n3. Saisissez ci-dessous l’adresse de l’ordinateur où tourne Stellarium, cliquez sur « Tester la connexion », puis ajoutez l’appareil depuis l’onglet Découverte.",
+        "de": "Gladys steuert Stellarium, das freie Planetarium, über sein Plug-in Remote Control in deinem Netzwerk.\n1. Öffne in Stellarium Konfiguration (F2) → Plugins → Remote Control, aktiviere „Beim Start laden“ und starte Stellarium neu.\n2. Aktiviere in den Einstellungen von Remote Control „Server aktiviert“ und „Beim Start automatisch aktivieren“; notiere den Port (8090) und setze bei Bedarf ein Passwort.\n3. Gib unten die Adresse des Computers ein, auf dem Stellarium läuft, klicke auf „Verbindung testen“ und füge das Gerät im Tab Erkennung hinzu.",
+        "es": "Gladys controla Stellarium, el planetario libre, mediante su complemento Remote Control, en tu red.\n1. En Stellarium, abre Configuración (F2) → Complementos → Remote Control, marca «Cargar al inicio» y reinicia Stellarium.\n2. En los ajustes de Remote Control, marca «Servidor activado» y «Activar automáticamente al inicio»; anota el puerto (8090) y pon una contraseña si quieres.\n3. Introduce abajo la dirección del ordenador donde se ejecuta Stellarium, pulsa «Probar la conexión» y añade el dispositivo desde la pestaña Descubrir."
+      },
+      "links": [
+        {
+          "url": "https://stellarium.org",
+          "label": {
+            "en": "Stellarium (free download)",
+            "fr": "Stellarium (téléchargement gratuit)",
+            "de": "Stellarium (kostenloser Download)",
+            "es": "Stellarium (descarga gratuita)"
+          }
+        },
+        {
+          "url": "https://stellarium.org/doc/head/remoteControlDoc.html",
+          "label": {
+            "en": "Remote Control plug-in",
+            "fr": "Plug-in Remote Control",
+            "de": "Plug-in Remote Control",
+            "es": "Complemento Remote Control"
+          }
+        }
+      ]
+    },
+    {
+      "key": "host",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Address of Stellarium",
+        "fr": "Adresse de Stellarium",
+        "de": "Adresse von Stellarium",
+        "es": "Dirección de Stellarium"
+      },
+      "description": {
+        "en": "IP address or name of the computer running Stellarium.",
+        "fr": "Adresse IP ou nom de l’ordinateur où tourne Stellarium.",
+        "de": "IP-Adresse oder Name des Computers, auf dem Stellarium läuft.",
+        "es": "Dirección IP o nombre del ordenador donde se ejecuta Stellarium."
+      },
+      "placeholder": {
+        "en": "192.168.1.20",
+        "fr": "192.168.1.20",
+        "de": "192.168.1.20",
+        "es": "192.168.1.20"
+      }
+    },
+    {
+      "key": "port",
+      "type": "number",
+      "default": 8090,
+      "min": 1,
+      "max": 65535,
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
+      },
+      "description": {
+        "en": "Port of the Remote Control plug-in (8090 by default).",
+        "fr": "Port du plug-in Remote Control (8090 par défaut).",
+        "de": "Port des Plug-ins Remote Control (standardmäßig 8090).",
+        "es": "Puerto del complemento Remote Control (8090 por defecto)."
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password (optional)",
+        "fr": "Mot de passe (facultatif)",
+        "de": "Passwort (optional)",
+        "es": "Contraseña (opcional)"
+      },
+      "description": {
+        "en": "Only when “Use password” is ticked in Remote Control.",
+        "fr": "Seulement si « Utiliser un mot de passe » est coché dans Remote Control.",
+        "de": "Nur wenn „Passwort verwenden“ in Remote Control aktiviert ist.",
+        "es": "Solo si «Usar contraseña» está marcado en Remote Control."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Reaches Stellarium and reads its scripts, landscapes, time and selection.",
+        "fr": "Contacte Stellarium et lit ses scripts, paysages, son heure et sa sélection.",
+        "de": "Kontaktiert Stellarium und liest Skripte, Landschaften, Zeit und Auswahl.",
+        "es": "Contacta con Stellarium y lee sus guiones, paisajes, hora y selección."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "planetarium",
+      "icon": "star",
+      "label": {
+        "en": "Planetarium",
+        "fr": "Planétarium",
+        "de": "Planetarium",
+        "es": "Planetario"
+      },
+      "description": {
+        "en": "Time, place, selection and script of Stellarium; back to now, pause, the Moon.",
+        "fr": "Temps, lieu, sélection et script de Stellarium ; maintenant, pause, la Lune.",
+        "de": "Zeit, Ort, Auswahl und Skript von Stellarium; jetzt, Pause, der Mond.",
+        "es": "Tiempo, lugar, selección y guion de Stellarium; ahora, pausa, la Luna."
+      },
+      "action_timeout_seconds": 15
+    },
+    {
+      "key": "planets",
+      "icon": "globe",
+      "label": {
+        "en": "Visible planets",
+        "fr": "Planètes visibles",
+        "de": "Sichtbare Planeten",
+        "es": "Planetas visibles"
+      },
+      "description": {
+        "en": "The Moon and the planets computed by Stellarium: height, brightness, rise and set.",
+        "fr": "La Lune et les planètes calculées par Stellarium : hauteur, éclat, lever et coucher.",
+        "de": "Mond und Planeten, von Stellarium berechnet: Höhe, Helligkeit, Auf- und Untergang.",
+        "es": "La Luna y los planetas calculados por Stellarium: altura, brillo, salida y puesta."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "object_selected",
+      "label": {
+        "en": "An object is selected in Stellarium",
+        "fr": "Un objet est sélectionné dans Stellarium",
+        "de": "Ein Objekt wird in Stellarium ausgewählt",
+        "es": "Se selecciona un objeto en Stellarium"
+      },
+      "description": {
+        "en": "Someone clicks a star, a planet, a nebula… in Stellarium (not when a scene points at it).",
+        "fr": "Quelqu’un clique sur une étoile, une planète, une nébuleuse… dans Stellarium (pas quand une scène la vise).",
+        "de": "Jemand klickt in Stellarium auf einen Stern, Planeten, Nebel… (nicht, wenn eine Szene darauf zeigt).",
+        "es": "Alguien pulsa una estrella, un planeta, una nebulosa… en Stellarium (no cuando una escena apunta a ella)."
+      },
+      "fields": [
+        {
+          "key": "object",
+          "type": "string",
+          "label": {
+            "en": "Object",
+            "fr": "Objet",
+            "de": "Objekt",
+            "es": "Objeto"
+          },
+          "description": {
+            "en": "Its name as Stellarium shows it (Mars, Sirius…). Empty: any.",
+            "fr": "Son nom tel que Stellarium l’affiche (Mars, Sirius…). Vide : n’importe lequel.",
+            "de": "Sein Name, wie Stellarium ihn zeigt (Mars, Sirius…). Leer: jedes.",
+            "es": "Su nombre tal como lo muestra Stellarium (Marte, Sirio…). Vacío: cualquiera."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "object",
+          "type": "string",
+          "label": {
+            "en": "Object (as shown)",
+            "fr": "Objet (tel qu’affiché)",
+            "de": "Objekt (wie angezeigt)",
+            "es": "Objeto (tal como se muestra)"
+          }
+        },
+        {
+          "key": "object_name",
+          "type": "string",
+          "label": {
+            "en": "Object (English name)",
+            "fr": "Objet (nom anglais)",
+            "de": "Objekt (englischer Name)",
+            "es": "Objeto (nombre en inglés)"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Type",
+            "fr": "Type",
+            "de": "Typ",
+            "es": "Tipo"
+          }
+        },
+        {
+          "key": "above_horizon",
+          "type": "boolean",
+          "label": {
+            "en": "Above the horizon",
+            "fr": "Au-dessus de l’horizon",
+            "de": "Über dem Horizont",
+            "es": "Sobre el horizonte"
+          }
+        },
+        {
+          "key": "altitude",
+          "type": "number",
+          "label": {
+            "en": "Altitude (°)",
+            "fr": "Hauteur (°)",
+            "de": "Höhe (°)",
+            "es": "Altura (°)"
+          }
+        },
+        {
+          "key": "magnitude",
+          "type": "number",
+          "label": {
+            "en": "Magnitude",
+            "fr": "Magnitude",
+            "de": "Helligkeit (mag)",
+            "es": "Magnitud"
+          }
+        }
+      ]
+    },
+    {
+      "key": "script_started",
+      "label": {
+        "en": "A Stellarium script starts",
+        "fr": "Un script Stellarium démarre",
+        "de": "Ein Stellarium-Skript startet",
+        "es": "Empieza un guion de Stellarium"
+      },
+      "description": {
+        "en": "A show starts in Stellarium (not when a scene starts it).",
+        "fr": "Un spectacle démarre dans Stellarium (pas quand une scène le lance).",
+        "de": "Eine Show startet in Stellarium (nicht, wenn eine Szene sie startet).",
+        "es": "Empieza un espectáculo en Stellarium (no cuando lo inicia una escena)."
+      },
+      "fields": [
+        {
+          "key": "script",
+          "type": "string",
+          "label": {
+            "en": "Script",
+            "fr": "Script",
+            "de": "Skript",
+            "es": "Guion"
+          },
+          "description": {
+            "en": "Its file name (planets_tour.ssc). Empty: any.",
+            "fr": "Son nom de fichier (planets_tour.ssc). Vide : n’importe lequel.",
+            "de": "Sein Dateiname (planets_tour.ssc). Leer: jedes.",
+            "es": "Su nombre de archivo (planets_tour.ssc). Vacío: cualquiera."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "script",
+          "type": "string",
+          "label": {
+            "en": "Script file",
+            "fr": "Fichier du script",
+            "de": "Skriptdatei",
+            "es": "Archivo del guion"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Script name",
+            "fr": "Nom du script",
+            "de": "Skriptname",
+            "es": "Nombre del guion"
+          }
+        }
+      ]
+    },
+    {
+      "key": "script_finished",
+      "label": {
+        "en": "A Stellarium script ends",
+        "fr": "Un script Stellarium se termine",
+        "de": "Ein Stellarium-Skript endet",
+        "es": "Termina un guion de Stellarium"
+      },
+      "description": {
+        "en": "The show is over or was stopped.",
+        "fr": "Le spectacle est fini ou a été arrêté.",
+        "de": "Die Show ist vorbei oder wurde gestoppt.",
+        "es": "El espectáculo terminó o se detuvo."
+      },
+      "fields": [
+        {
+          "key": "script",
+          "type": "string",
+          "label": {
+            "en": "Script",
+            "fr": "Script",
+            "de": "Skript",
+            "es": "Guion"
+          },
+          "description": {
+            "en": "Its file name (planets_tour.ssc). Empty: any.",
+            "fr": "Son nom de fichier (planets_tour.ssc). Vide : n’importe lequel.",
+            "de": "Sein Dateiname (planets_tour.ssc). Leer: jedes.",
+            "es": "Su nombre de archivo (planets_tour.ssc). Vacío: cualquiera."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "script",
+          "type": "string",
+          "label": {
+            "en": "Script file",
+            "fr": "Fichier du script",
+            "de": "Skriptdatei",
+            "es": "Archivo del guion"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Script name",
+            "fr": "Nom du script",
+            "de": "Skriptname",
+            "es": "Nombre del guion"
+          }
+        },
+        {
+          "key": "duration_seconds",
+          "type": "number",
+          "label": {
+            "en": "Duration (s)",
+            "fr": "Durée (s)",
+            "de": "Dauer (s)",
+            "es": "Duración (s)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Stellarium goes online or offline",
+        "fr": "Stellarium devient joignable ou injoignable",
+        "de": "Stellarium ist erreichbar oder nicht mehr",
+        "es": "Stellarium pasa a estar en línea o sin conexión"
+      },
+      "description": {
+        "en": "Stellarium was started or closed (the Remote Control plug-in answers or not).",
+        "fr": "Stellarium a été lancé ou fermé (le plug-in Remote Control répond ou non).",
+        "de": "Stellarium wurde gestartet oder geschlossen (das Plug-in Remote Control antwortet oder nicht).",
+        "es": "Stellarium se abrió o se cerró (el complemento Remote Control responde o no)."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : n’importe lequel.",
+            "de": "Leer: jedes.",
+            "es": "Vacío: cualquiera."
+          },
+          "options": [
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "Joignable",
+                "de": "Erreichbar",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Injoignable",
+                "de": "Nicht erreichbar",
+                "es": "Sin conexión"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "point_at",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Point Stellarium at an object",
+        "fr": "Viser un objet dans Stellarium",
+        "de": "Stellarium auf ein Objekt richten",
+        "es": "Apuntar Stellarium a un objeto"
+      },
+      "description": {
+        "en": "Selects the object and centres it, or zooms in on it.",
+        "fr": "Sélectionne l’objet et le centre, ou zoome dessus.",
+        "de": "Wählt das Objekt aus und zentriert es oder zoomt hinein.",
+        "es": "Selecciona el objeto y lo centra, o se acerca a él."
+      },
+      "fields": [
+        {
+          "key": "object",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Object",
+            "fr": "Objet",
+            "de": "Objekt",
+            "es": "Objeto"
+          },
+          "description": {
+            "en": "Its English or Stellarium name: Moon, Jupiter, Sirius, M31…",
+            "fr": "Son nom anglais ou celui de Stellarium : Moon, Jupiter, Sirius, M31…",
+            "de": "Sein englischer oder Stellarium-Name: Moon, Jupiter, Sirius, M31…",
+            "es": "Su nombre en inglés o el de Stellarium: Moon, Jupiter, Sirius, M31…"
+          },
+          "placeholder": {
+            "en": "Jupiter",
+            "fr": "Jupiter",
+            "de": "Jupiter",
+            "es": "Jupiter"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "default": "center",
+          "label": {
+            "en": "View",
+            "fr": "Vue",
+            "de": "Ansicht",
+            "es": "Vista"
+          },
+          "options": [
+            {
+              "value": "center",
+              "label": {
+                "en": "Centre it",
+                "fr": "Le centrer",
+                "de": "Zentrieren",
+                "es": "Centrarlo"
+              }
+            },
+            {
+              "value": "zoom",
+              "label": {
+                "en": "Zoom in on it",
+                "fr": "Zoomer dessus",
+                "de": "Hineinzoomen",
+                "es": "Acercarse"
+              }
+            },
+            {
+              "value": "mark",
+              "label": {
+                "en": "Select it only",
+                "fr": "Le sélectionner seulement",
+                "de": "Nur auswählen",
+                "es": "Solo seleccionarlo"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Found",
+            "fr": "Trouvé",
+            "de": "Gefunden",
+            "es": "Encontrado"
+          }
+        },
+        {
+          "key": "object",
+          "type": "string",
+          "label": {
+            "en": "Object",
+            "fr": "Objet",
+            "de": "Objekt",
+            "es": "Objeto"
+          }
+        },
+        {
+          "key": "above_horizon",
+          "type": "boolean",
+          "label": {
+            "en": "Above the horizon",
+            "fr": "Au-dessus de l’horizon",
+            "de": "Über dem Horizont",
+            "es": "Sobre el horizonte"
+          }
+        },
+        {
+          "key": "altitude",
+          "type": "number",
+          "label": {
+            "en": "Altitude (°)",
+            "fr": "Hauteur (°)",
+            "de": "Höhe (°)",
+            "es": "Altura (°)"
+          }
+        },
+        {
+          "key": "azimuth",
+          "type": "number",
+          "label": {
+            "en": "Azimuth (°)",
+            "fr": "Azimut (°)",
+            "de": "Azimut (°)",
+            "es": "Acimut (°)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "object_info",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Read an object in Stellarium",
+        "fr": "Lire un objet dans Stellarium",
+        "de": "Ein Objekt in Stellarium lesen",
+        "es": "Leer un objeto en Stellarium"
+      },
+      "description": {
+        "en": "Is it above the horizon, how high, how bright, when does it rise and set? The view does not move.",
+        "fr": "Est-il au-dessus de l’horizon, à quelle hauteur, quel éclat, quand se lève-t-il et se couche-t-il ? La vue ne bouge pas.",
+        "de": "Ist es über dem Horizont, wie hoch, wie hell, wann geht es auf und unter? Die Ansicht bleibt.",
+        "es": "¿Está sobre el horizonte, a qué altura, con qué brillo, cuándo sale y se pone? La vista no se mueve."
+      },
+      "fields": [
+        {
+          "key": "object",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Object",
+            "fr": "Objet",
+            "de": "Objekt",
+            "es": "Objeto"
+          },
+          "description": {
+            "en": "Its English or Stellarium name: Moon, Jupiter, Sirius, M31…",
+            "fr": "Son nom anglais ou celui de Stellarium : Moon, Jupiter, Sirius, M31…",
+            "de": "Sein englischer oder Stellarium-Name: Moon, Jupiter, Sirius, M31…",
+            "es": "Su nombre en inglés o el de Stellarium: Moon, Jupiter, Sirius, M31…"
+          },
+          "placeholder": {
+            "en": "Jupiter",
+            "fr": "Jupiter",
+            "de": "Jupiter",
+            "es": "Jupiter"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Found",
+            "fr": "Trouvé",
+            "de": "Gefunden",
+            "es": "Encontrado"
+          }
+        },
+        {
+          "key": "object",
+          "type": "string",
+          "label": {
+            "en": "Object",
+            "fr": "Objet",
+            "de": "Objekt",
+            "es": "Objeto"
+          }
+        },
+        {
+          "key": "above_horizon",
+          "type": "boolean",
+          "label": {
+            "en": "Above the horizon",
+            "fr": "Au-dessus de l’horizon",
+            "de": "Über dem Horizont",
+            "es": "Sobre el horizonte"
+          }
+        },
+        {
+          "key": "altitude",
+          "type": "number",
+          "label": {
+            "en": "Altitude (°)",
+            "fr": "Hauteur (°)",
+            "de": "Höhe (°)",
+            "es": "Altura (°)"
+          }
+        },
+        {
+          "key": "azimuth",
+          "type": "number",
+          "label": {
+            "en": "Azimuth (°)",
+            "fr": "Azimut (°)",
+            "de": "Azimut (°)",
+            "es": "Acimut (°)"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Type",
+            "fr": "Type",
+            "de": "Typ",
+            "es": "Tipo"
+          }
+        },
+        {
+          "key": "magnitude",
+          "type": "number",
+          "label": {
+            "en": "Magnitude",
+            "fr": "Magnitude",
+            "de": "Helligkeit (mag)",
+            "es": "Magnitud"
+          }
+        },
+        {
+          "key": "rise",
+          "type": "string",
+          "label": {
+            "en": "Rise (hh:mm)",
+            "fr": "Lever (hh:mm)",
+            "de": "Aufgang (hh:mm)",
+            "es": "Salida (hh:mm)"
+          }
+        },
+        {
+          "key": "transit",
+          "type": "string",
+          "label": {
+            "en": "Transit (hh:mm)",
+            "fr": "Passage au méridien (hh:mm)",
+            "de": "Kulmination (hh:mm)",
+            "es": "Tránsito (hh:mm)"
+          }
+        },
+        {
+          "key": "set",
+          "type": "string",
+          "label": {
+            "en": "Set (hh:mm)",
+            "fr": "Coucher (hh:mm)",
+            "de": "Untergang (hh:mm)",
+            "es": "Puesta (hh:mm)"
+          }
+        },
+        {
+          "key": "constellation",
+          "type": "string",
+          "label": {
+            "en": "Constellation",
+            "fr": "Constellation",
+            "de": "Sternbild",
+            "es": "Constelación"
+          }
+        }
+      ]
+    },
+    {
+      "key": "run_script",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Run a Stellarium script",
+        "fr": "Lancer un script Stellarium",
+        "de": "Ein Stellarium-Skript starten",
+        "es": "Ejecutar un guion de Stellarium"
+      },
+      "description": {
+        "en": "Starts a show; a script already running is stopped first.",
+        "fr": "Lance un spectacle ; un script en cours est d’abord arrêté.",
+        "de": "Startet eine Show; ein laufendes Skript wird zuerst gestoppt.",
+        "es": "Inicia un espectáculo; un guion en curso se detiene antes."
+      },
+      "fields": [
+        {
+          "key": "script",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Script",
+            "fr": "Script",
+            "de": "Skript",
+            "es": "Guion"
+          },
+          "description": {
+            "en": "Its file name or its name: planets_tour.ssc, Planet Objects Tour.",
+            "fr": "Son nom de fichier ou son nom : planets_tour.ssc, Planet Objects Tour.",
+            "de": "Sein Dateiname oder Name: planets_tour.ssc, Planet Objects Tour.",
+            "es": "Su nombre de archivo o su nombre: planets_tour.ssc, Planet Objects Tour."
+          },
+          "placeholder": {
+            "en": "planets_tour.ssc",
+            "fr": "planets_tour.ssc",
+            "de": "planets_tour.ssc",
+            "es": "planets_tour.ssc"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "script",
+          "type": "string",
+          "label": {
+            "en": "Script file",
+            "fr": "Fichier du script",
+            "de": "Skriptdatei",
+            "es": "Archivo del guion"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_script",
+      "timeout_seconds": 10,
+      "label": {
+        "en": "Stop the Stellarium script",
+        "fr": "Arrêter le script Stellarium",
+        "de": "Stellarium-Skript stoppen",
+        "es": "Detener el guion de Stellarium"
+      },
+      "description": {
+        "en": "Stops the show running, if any.",
+        "fr": "Arrête le spectacle en cours, s’il y en a un.",
+        "de": "Stoppt die laufende Show, falls vorhanden.",
+        "es": "Detiene el espectáculo en curso, si lo hay."
+      }
+    },
+    {
+      "key": "show_message",
+      "timeout_seconds": 10,
+      "label": {
+        "en": "Write a message on the sky",
+        "fr": "Écrire un message dans le ciel",
+        "de": "Nachricht an den Himmel schreiben",
+        "es": "Escribir un mensaje en el cielo"
+      },
+      "description": {
+        "en": "Shows a line of text over the sky of Stellarium for a while. Not while a script runs.",
+        "fr": "Affiche une ligne de texte sur le ciel de Stellarium pendant un moment. Pas pendant un script.",
+        "de": "Zeigt eine Textzeile eine Weile über dem Himmel von Stellarium. Nicht während eines Skripts.",
+        "es": "Muestra una línea de texto sobre el cielo de Stellarium un rato. No durante un guion."
+      },
+      "fields": [
+        {
+          "key": "text",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Nachricht",
+            "es": "Mensaje"
+          },
+          "placeholder": {
+            "en": "Dinner is ready!",
+            "fr": "Le dîner est prêt !",
+            "de": "Das Essen ist fertig!",
+            "es": "¡La cena está lista!"
+          }
+        },
+        {
+          "key": "duration_seconds",
+          "type": "number",
+          "default": 10,
+          "min": 1,
+          "max": 600,
+          "label": {
+            "en": "Duration (s)",
+            "fr": "Durée (s)",
+            "de": "Dauer (s)",
+            "es": "Duración (s)"
+          }
+        },
+        {
+          "key": "size",
+          "type": "select",
+          "default": "medium",
+          "label": {
+            "en": "Size",
+            "fr": "Taille",
+            "de": "Größe",
+            "es": "Tamaño"
+          },
+          "options": [
+            {
+              "value": "small",
+              "label": {
+                "en": "Small",
+                "fr": "Petite",
+                "de": "Klein",
+                "es": "Pequeño"
+              }
+            },
+            {
+              "value": "medium",
+              "label": {
+                "en": "Medium",
+                "fr": "Moyenne",
+                "de": "Mittel",
+                "es": "Mediano"
+              }
+            },
+            {
+              "value": "large",
+              "label": {
+                "en": "Large",
+                "fr": "Grande",
+                "de": "Groß",
+                "es": "Grande"
+              }
+            }
+          ]
+        },
+        {
+          "key": "color",
+          "type": "select",
+          "default": "yellow",
+          "label": {
+            "en": "Colour",
+            "fr": "Couleur",
+            "de": "Farbe",
+            "es": "Color"
+          },
+          "options": [
+            {
+              "value": "yellow",
+              "label": {
+                "en": "Yellow",
+                "fr": "Jaune",
+                "de": "Gelb",
+                "es": "Amarillo"
+              }
+            },
+            {
+              "value": "white",
+              "label": {
+                "en": "White",
+                "fr": "Blanc",
+                "de": "Weiß",
+                "es": "Blanco"
+              }
+            },
+            {
+              "value": "red",
+              "label": {
+                "en": "Red",
+                "fr": "Rouge",
+                "de": "Rot",
+                "es": "Rojo"
+              }
+            },
+            {
+              "value": "green",
+              "label": {
+                "en": "Green",
+                "fr": "Vert",
+                "de": "Grün",
+                "es": "Verde"
+              }
+            },
+            {
+              "value": "blue",
+              "label": {
+                "en": "Blue",
+                "fr": "Bleu",
+                "de": "Blau",
+                "es": "Azul"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "set_time",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Set the time in Stellarium",
+        "fr": "Régler le temps dans Stellarium",
+        "de": "Zeit in Stellarium einstellen",
+        "es": "Ajustar el tiempo en Stellarium"
+      },
+      "description": {
+        "en": "Go to a date and choose the speed. Both empty: back to now, at real speed.",
+        "fr": "Aller à une date et choisir la vitesse. Les deux vides : retour à maintenant, en temps réel.",
+        "de": "Zu einem Datum springen und die Geschwindigkeit wählen. Beides leer: zurück zu jetzt, in Echtzeit.",
+        "es": "Ir a una fecha y elegir la velocidad. Ambos vacíos: volver a ahora, en tiempo real."
+      },
+      "fields": [
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date (optional)",
+            "fr": "Date (facultative)",
+            "de": "Datum (optional)",
+            "es": "Fecha (opcional)"
+          },
+          "description": {
+            "en": "ISO 8601, with its offset: 2027-08-12T22:00:00+02:00.",
+            "fr": "ISO 8601, avec son décalage : 2027-08-12T22:00:00+02:00.",
+            "de": "ISO 8601, mit Zeitzonenversatz: 2027-08-12T22:00:00+02:00.",
+            "es": "ISO 8601, con su desfase: 2027-08-12T22:00:00+02:00."
+          },
+          "placeholder": {
+            "en": "2027-08-12T22:00:00+02:00",
+            "fr": "2027-08-12T22:00:00+02:00",
+            "de": "2027-08-12T22:00:00+02:00",
+            "es": "2027-08-12T22:00:00+02:00"
+          }
+        },
+        {
+          "key": "speed",
+          "type": "select",
+          "default": "keep",
+          "label": {
+            "en": "Speed",
+            "fr": "Vitesse",
+            "de": "Geschwindigkeit",
+            "es": "Velocidad"
+          },
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Unchanged",
+                "fr": "Inchangée",
+                "de": "Unverändert",
+                "es": "Sin cambios"
+              }
+            },
+            {
+              "value": "paused",
+              "label": {
+                "en": "Paused",
+                "fr": "En pause",
+                "de": "Angehalten",
+                "es": "En pausa"
+              }
+            },
+            {
+              "value": "real",
+              "label": {
+                "en": "Real time",
+                "fr": "Temps réel",
+                "de": "Echtzeit",
+                "es": "Tiempo real"
+              }
+            },
+            {
+              "value": "minute",
+              "label": {
+                "en": "1 minute per second",
+                "fr": "1 minute par seconde",
+                "de": "1 Minute pro Sekunde",
+                "es": "1 minuto por segundo"
+              }
+            },
+            {
+              "value": "hour",
+              "label": {
+                "en": "1 hour per second",
+                "fr": "1 heure par seconde",
+                "de": "1 Stunde pro Sekunde",
+                "es": "1 hora por segundo"
+              }
+            },
+            {
+              "value": "day",
+              "label": {
+                "en": "1 day per second",
+                "fr": "1 jour par seconde",
+                "de": "1 Tag pro Sekunde",
+                "es": "1 día por segundo"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "utc",
+          "type": "string",
+          "label": {
+            "en": "Time set (UTC)",
+            "fr": "Heure réglée (UTC)",
+            "de": "Eingestellte Zeit (UTC)",
+            "es": "Hora ajustada (UTC)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_view",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Set the view in Stellarium",
+        "fr": "Régler la vue dans Stellarium",
+        "de": "Ansicht in Stellarium einstellen",
+        "es": "Ajustar la vista en Stellarium"
+      },
+      "description": {
+        "en": "Look in a direction and choose the field of view. An empty field keeps its value.",
+        "fr": "Regarder dans une direction et choisir le champ de vision. Un champ vide garde sa valeur.",
+        "de": "In eine Richtung schauen und das Sichtfeld wählen. Ein leeres Feld behält seinen Wert.",
+        "es": "Mirar en una dirección y elegir el campo de visión. Un campo vacío conserva su valor."
+      },
+      "fields": [
+        {
+          "key": "azimuth",
+          "type": "number",
+          "min": 0,
+          "max": 360,
+          "label": {
+            "en": "Azimuth (°)",
+            "fr": "Azimut (°)",
+            "de": "Azimut (°)",
+            "es": "Acimut (°)"
+          },
+          "description": {
+            "en": "0 north, 90 east, 180 south, 270 west.",
+            "fr": "0 nord, 90 est, 180 sud, 270 ouest.",
+            "de": "0 Nord, 90 Ost, 180 Süd, 270 West.",
+            "es": "0 norte, 90 este, 180 sur, 270 oeste."
+          }
+        },
+        {
+          "key": "altitude",
+          "type": "number",
+          "min": -90,
+          "max": 90,
+          "label": {
+            "en": "Altitude (°)",
+            "fr": "Hauteur (°)",
+            "de": "Höhe (°)",
+            "es": "Altura (°)"
+          },
+          "description": {
+            "en": "0 the horizon, 90 the zenith.",
+            "fr": "0 l’horizon, 90 le zénith.",
+            "de": "0 der Horizont, 90 der Zenit.",
+            "es": "0 el horizonte, 90 el cenit."
+          }
+        },
+        {
+          "key": "fov",
+          "type": "number",
+          "min": 0.001,
+          "max": 360,
+          "label": {
+            "en": "Field of view (°)",
+            "fr": "Champ de vision (°)",
+            "de": "Sichtfeld (°)",
+            "es": "Campo de visión (°)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_location",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Put Stellarium at a house",
+        "fr": "Placer Stellarium sur une maison",
+        "de": "Stellarium an ein Haus setzen",
+        "es": "Situar Stellarium en una casa"
+      },
+      "description": {
+        "en": "Stellarium shows the sky seen from the house, at its position in Gladys.",
+        "fr": "Stellarium montre le ciel vu depuis la maison, à sa position dans Gladys.",
+        "de": "Stellarium zeigt den Himmel vom Haus aus, an seiner Position in Gladys.",
+        "es": "Stellarium muestra el cielo visto desde la casa, en su posición en Gladys."
+      },
+      "fields": [
+        {
+          "key": "house",
+          "type": "select",
+          "source": "houses",
+          "label": {
+            "en": "House",
+            "fr": "Maison",
+            "de": "Haus",
+            "es": "Casa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "place",
+          "type": "string",
+          "label": {
+            "en": "Place",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Gladys Stellarium integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the Stellarium planetarium of the user's own network, through
+the Remote Control plug-in of Stellarium. Stellarium is free software (GPL-2.0)
+of the Stellarium developers; this integration is not affiliated with nor
+endorsed by the Stellarium project.
+
+Protocol knowledge
+------------------
+The operations, the parameters and the answers come from the documentation of
+the Remote Control plug-in (plugins/RemoteControl/doc/remoteControlApi.doxygen
+and webroot/docs/stelOpenAPI.yaml in the Stellarium repository,
+https://github.com/Stellarium/stellarium) and were checked on a real
+Stellarium 26.3. The text written on the sky uses the documented scripting API
+(LabelMgr.labelScreen, core.wait, LabelMgr.deleteLabel). No code was copied
+from anywhere.

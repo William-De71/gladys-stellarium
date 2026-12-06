@@ -1,0 +1,468 @@
+{
+  "devices": {
+    "planetarium": {
+      "external_id": "ext:test-integration:planetarium:stellarium",
+      "should_poll": false,
+      "params": ["STELLARIUM_HOST", "STELLARIUM_PORT"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:atmosphere",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:ground",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:cardinal_points",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:constellation_lines",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:constellation_names",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:constellation_art",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:azimuthal_grid",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:equatorial_grid",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:planet_labels",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:deep_sky",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:night_mode",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:time_running",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:landscape",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:sky_culture",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:script",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true
+        },
+        {
+          "external_id": "ext:test-integration:planetarium:stellarium:selected_object",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "host",
+        "type": "string"
+      },
+      {
+        "key": "port",
+        "type": "number"
+      },
+      {
+        "key": "password",
+        "type": "secret"
+      }
+    ],
+    "config_options": {},
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "planetarium",
+        "settings": []
+      },
+      {
+        "key": "planets",
+        "settings": []
+      }
+    ],
+    "widget_actions": ["now", "pause", "play", "stop_script", "moon"],
+    "scene_triggers": [
+      {
+        "key": "object_selected",
+        "fields": [
+          {
+            "key": "object",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "object",
+            "type": "string"
+          },
+          {
+            "key": "object_name",
+            "type": "string"
+          },
+          {
+            "key": "type",
+            "type": "string"
+          },
+          {
+            "key": "above_horizon",
+            "type": "boolean"
+          },
+          {
+            "key": "altitude",
+            "type": "number"
+          },
+          {
+            "key": "magnitude",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "script_started",
+        "fields": [
+          {
+            "key": "script",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "script",
+            "type": "string"
+          },
+          {
+            "key": "name",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "script_finished",
+        "fields": [
+          {
+            "key": "script",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "script",
+            "type": "string"
+          },
+          {
+            "key": "name",
+            "type": "string"
+          },
+          {
+            "key": "duration_seconds",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "state",
+            "options": ["online", "offline"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "state",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "point_at",
+        "fields": [
+          {
+            "key": "object",
+            "options": []
+          },
+          {
+            "key": "mode",
+            "options": ["center", "zoom", "mark"]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "found",
+            "type": "boolean"
+          },
+          {
+            "key": "object",
+            "type": "string"
+          },
+          {
+            "key": "above_horizon",
+            "type": "boolean"
+          },
+          {
+            "key": "altitude",
+            "type": "number"
+          },
+          {
+            "key": "azimuth",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "object_info",
+        "fields": [
+          {
+            "key": "object",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "found",
+            "type": "boolean"
+          },
+          {
+            "key": "object",
+            "type": "string"
+          },
+          {
+            "key": "above_horizon",
+            "type": "boolean"
+          },
+          {
+            "key": "altitude",
+            "type": "number"
+          },
+          {
+            "key": "azimuth",
+            "type": "number"
+          },
+          {
+            "key": "type",
+            "type": "string"
+          },
+          {
+            "key": "magnitude",
+            "type": "number"
+          },
+          {
+            "key": "rise",
+            "type": "string"
+          },
+          {
+            "key": "transit",
+            "type": "string"
+          },
+          {
+            "key": "set",
+            "type": "string"
+          },
+          {
+            "key": "constellation",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "run_script",
+        "fields": [
+          {
+            "key": "script",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "script",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "stop_script",
+        "fields": [],
+        "outputs": []
+      },
+      {
+        "key": "show_message",
+        "fields": [
+          {
+            "key": "text",
+            "options": []
+          },
+          {
+            "key": "duration_seconds",
+            "options": []
+          },
+          {
+            "key": "size",
+            "options": ["small", "medium", "large"]
+          },
+          {
+            "key": "color",
+            "options": ["yellow", "white", "red", "green", "blue"]
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "set_time",
+        "fields": [
+          {
+            "key": "date",
+            "options": []
+          },
+          {
+            "key": "speed",
+            "options": ["keep", "paused", "real", "minute", "hour", "day"]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "utc",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "set_view",
+        "fields": [
+          {
+            "key": "azimuth",
+            "options": []
+          },
+          {
+            "key": "altitude",
+            "options": []
+          },
+          {
+            "key": "fov",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "set_location",
+        "fields": [
+          {
+            "key": "house",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "place",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+}
